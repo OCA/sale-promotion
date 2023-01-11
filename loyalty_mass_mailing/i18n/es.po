@@ -1,6 +1,6 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* sale_coupon_mass_mailing
+# 	* coupon_mass_mailing
 #
 msgid ""
 msgstr ""
@@ -17,28 +17,31 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: Poedit 2.3\n"
 
-#. module: sale_coupon_mass_mailing
-#: model:ir.model.fields,field_description:sale_coupon_mass_mailing.field_sale_coupon_program__mailing_count
+#. module: coupon_mass_mailing
+#: model:ir.model,name:coupon_mass_mailing.model_coupon_program
+msgid "Coupon display on a website"
+msgstr ""
+
+#. module: coupon_mass_mailing
+#: model:ir.model.fields,field_description:coupon_mass_mailing.field_coupon_program__mailing_count
 msgid "Mailing count"
 msgstr "Total comunicaciones"
 
-#. module: sale_coupon_mass_mailing
-#: model:ir.model.fields,field_description:sale_coupon_mass_mailing.field_sale_coupon_program__mailing_ids
-#: model_terms:ir.ui.view,arch_db:sale_coupon_mass_mailing.sale_coupon_program_view_form_common_custom
+#. module: coupon_mass_mailing
+#: model:ir.model.fields,field_description:coupon_mass_mailing.field_coupon_program__mailing_ids
+#: model_terms:ir.ui.view,arch_db:coupon_mass_mailing.sale_coupon_program_view_form_common_custom
 msgid "Mailings"
 msgstr "Comunicaciones"
 
-#. module: sale_coupon_mass_mailing
-#: model:ir.model,name:sale_coupon_mass_mailing.model_mailing_mailing
+#. module: coupon_mass_mailing
+#: model:ir.model,name:coupon_mass_mailing.model_mailing_mailing
 msgid "Mass Mailing"
 msgstr "Correo masivo"
 
-#. module: sale_coupon_mass_mailing
-#: model:ir.model.fields,field_description:sale_coupon_mass_mailing.field_mailing_mailing__program_id
+#. module: coupon_mass_mailing
+#: model:ir.model.fields,field_description:coupon_mass_mailing.field_mailing_mailing__program_id
 msgid "Program"
 msgstr "Programa"
 
-#. module: sale_coupon_mass_mailing
-#: model:ir.model,name:sale_coupon_mass_mailing.model_sale_coupon_program
-msgid "Sales Coupon Program"
-msgstr "Programa de cupones de ventas"
+#~ msgid "Sales Coupon Program"
+#~ msgstr "Programa de cupones de ventas"
