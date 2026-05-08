@@ -6,4 +6,4 @@ from odoo import fields, models
 class LoyaltyProgram(models.Model):
     _inherit = "loyalty.program"
 
-    partner_id = fields.Many2one(comodel_name="res.partner", string="Partner")
+    partner_id = fields.Many2one(comodel_name="res.partner")

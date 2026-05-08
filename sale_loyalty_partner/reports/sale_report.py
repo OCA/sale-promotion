@@ -9,7 +9,6 @@ class SaleReport(models.Model):
 
     loyalty_program_partner_id = fields.Many2one(
         comodel_name="res.partner",
-        string="Loyalty Program Partner",
     )
 
     def _select_additional_fields(self):
