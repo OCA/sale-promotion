@@ -8,9 +8,7 @@ from odoo import api, fields, models
 class MailingMailing(models.Model):
     _inherit = "mailing.mailing"
 
-    program_id = fields.Many2one(
-        comodel_name="loyalty.program", string="Program", ondelete="cascade"
-    )
+    program_id = fields.Many2one(comodel_name="loyalty.program", ondelete="cascade")
 
     @api.onchange("program_id")
     def onchange_program_id(self):
