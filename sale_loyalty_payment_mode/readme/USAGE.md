@@ -11,3 +11,12 @@
    the company changed.
 4. An order without payment mode only gets programs that have no payment mode
    restriction.
+
+A quotation paid with a mode that the program allows gets the reward line.
+
+![Quotation paid with a mode that gets the discount](../static/description/sale_order_with_reward.png)
+
+Changing the payment mode of the quotation to one that the program does not
+allow removes the reward line.
+
+![Same quotation with another payment mode, without the reward line](../static/description/sale_order_without_reward.png)

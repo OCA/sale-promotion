@@ -401,6 +401,7 @@ open or create a program.</li>
 modes that may use the program. Leave it empty to allow any payment
 mode. The field is visible when the program is available on Sales.</li>
 </ol>
+<p><img alt="Loyalty program with payment modes" src="https://raw.githubusercontent.com/OCA/sale-promotion/18.0/sale_loyalty_payment_mode/static/description/loyalty_program_payment_modes.png" /></p>
 </div>
 <div class="section" id="usage">
 <h1><a class="toc-backref" href="#toc-entry-2">Usage</a></h1>
@@ -419,6 +420,12 @@ changes because the customer or the company changed.</li>
 <li>An order without payment mode only gets programs that have no payment
 mode restriction.</li>
 </ol>
+<p>A quotation paid with a mode that the program allows gets the reward
+line.</p>
+<p><img alt="Quotation paid with a mode that gets the discount" src="https://raw.githubusercontent.com/OCA/sale-promotion/18.0/sale_loyalty_payment_mode/static/description/sale_order_with_reward.png" /></p>
+<p>Changing the payment mode of the quotation to one that the program does
+not allow removes the reward line.</p>
+<p><img alt="Same quotation with another payment mode, without the reward line" src="https://raw.githubusercontent.com/OCA/sale-promotion/18.0/sale_loyalty_payment_mode/static/description/sale_order_without_reward.png" /></p>
 </div>
 <div class="section" id="known-issues-roadmap">
 <h1><a class="toc-backref" href="#toc-entry-3">Known issues / Roadmap</a></h1>

@@ -52,6 +52,10 @@ Configuration
    modes that may use the program. Leave it empty to allow any payment
    mode. The field is visible when the program is available on Sales.
 
+|Loyalty program with payment modes|
+
+.. |Loyalty program with payment modes| image:: https://raw.githubusercontent.com/OCA/sale-promotion/18.0/sale_loyalty_payment_mode/static/description/loyalty_program_payment_modes.png
+
 Usage
 =====
 
@@ -68,6 +72,19 @@ Usage
    changes because the customer or the company changed.
 4. An order without payment mode only gets programs that have no payment
    mode restriction.
+
+A quotation paid with a mode that the program allows gets the reward
+line.
+
+|Quotation paid with a mode that gets the discount|
+
+Changing the payment mode of the quotation to one that the program does
+not allow removes the reward line.
+
+|Same quotation with another payment mode, without the reward line|
+
+.. |Quotation paid with a mode that gets the discount| image:: https://raw.githubusercontent.com/OCA/sale-promotion/18.0/sale_loyalty_payment_mode/static/description/sale_order_with_reward.png
+.. |Same quotation with another payment mode, without the reward line| image:: https://raw.githubusercontent.com/OCA/sale-promotion/18.0/sale_loyalty_payment_mode/static/description/sale_order_without_reward.png
 
 Known issues / Roadmap
 ======================
