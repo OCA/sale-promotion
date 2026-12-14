@@ -14,7 +14,7 @@ class LoyaltyProgram(models.Model):
         column2="incompatible_program_id",
         inverse="_inverse_incompatible_promotion_ids",
         string="Incompatible Promotions",
-        domain="[('id', '!=', id)]",
+        domain="[('id', '!=', id), ('program_type', 'not in', ['gift_card', 'ewallet'])]",
     )
 
     def _inverse_incompatible_promotion_ids(self):
