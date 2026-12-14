@@ -4,7 +4,7 @@
 {
     "name": "Loyalty incompatibilities",
     "summary": "Allows to set incompatibility rules between promotions",
-    "version": "16.0.1.0.1",
+    "version": "16.0.1.0.2",
     "development_status": "Production/Stable",
     "category": "Sale",
     "website": "https://github.com/OCA/sale-promotion",
