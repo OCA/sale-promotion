@@ -7,7 +7,7 @@
             <field name="currency_id" position="before">
                 <field
                     name="incompatible_promotion_ids"
-                    invisible="program_type in ['promotion', 'buy_x_get_y', 'loyalty']"
+                    invisible="program_type in  ['gift_card', 'ewallet']"
                     widget="many2many_tags"
                 />
             </field>
