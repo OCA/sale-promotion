@@ -153,3 +153,31 @@ class LoyaltyIncompatibilityCase(BaseCommon):
             self.promotion_2.incompatible_promotion_ids,
             "New incompatibility should be bidirectional",
         )
+
+    def test_mutual_incompatibility_no_self_reference(self):
+        """Three mutually incompatible programs keep exactly the other two"""
+        program_a = self.coupon_program_with_incompatibility
+        program_b = self.promotion
+        program_c = self.promotion_2
+        programs = program_a | program_b | program_c
+        for program in programs:
+            program.write(
+                {"incompatible_promotion_ids": [Command.set((programs - program).ids)]}
+            )
+        for program in programs:
+            self.assertEqual(program.incompatible_promotion_ids, programs - program)
+
+    def test_incompatibility_removal(self):
+        """Removing a program only drops the link between those two programs"""
+        program_a = self.coupon_program_with_incompatibility
+        program_b = self.promotion
+        program_c = self.promotion_2
+        programs = program_a | program_b | program_c
+        for program in programs:
+            program.write(
+                {"incompatible_promotion_ids": [Command.set((programs - program).ids)]}
+            )
+        program_a.write({"incompatible_promotion_ids": [Command.unlink(program_b.id)]})
+        self.assertEqual(program_a.incompatible_promotion_ids, program_c)
+        self.assertEqual(program_b.incompatible_promotion_ids, program_c)
+        self.assertEqual(program_c.incompatible_promotion_ids, program_a | program_b)
