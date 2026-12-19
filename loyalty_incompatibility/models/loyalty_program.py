@@ -32,5 +32,8 @@ class LoyaltyProgram(models.Model):
             to_remove_programs = (
                 incompatible_programs - program.incompatible_promotion_ids
             )
-            program.incompatible_promotion_ids.incompatible_promotion_ids |= program
-            to_remove_programs.incompatible_promotion_ids -= program
+            # One by one: a multi-record assignment would write the union to all
+            for other in program.incompatible_promotion_ids - program:
+                other.incompatible_promotion_ids |= program
+            for other in to_remove_programs:
+                other.incompatible_promotion_ids -= program
