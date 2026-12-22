@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="loyalty_rule_view_form" model="ir.ui.view">
+        <field name="inherit_id" ref="loyalty.loyalty_rule_view_form" />
+        <field name="model">loyalty.rule</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group[1]" position="before">
+                <group attrs="{'invisible': [('program_type', '!=', 'loyalty')]}">
+                    <group>
+                        <field name="rule_trigger" widget="radio" />
+                    </group>
+                </group>
+            </xpath>
+            <xpath
+                expr="//field[@name='minimum_qty']/parent::group"
+                position="attributes"
+            >
+                <attribute
+                    name="attrs"
+                >{'invisible': [('rule_trigger', '=', 'portal_registration')]}</attribute>
+            </xpath>
+            <!--
+                The group keeps the Points section in the right column when Conditions are hidden.
+            -->
+            <xpath expr="//field[@name='minimum_qty']/parent::group" position="after">
+                <group
+                    id="portal_registration_group"
+                    attrs="{'invisible': [('rule_trigger', '!=', 'portal_registration')]}"
+                />
+            </xpath>
+            <field name="reward_point_mode" position="attributes">
+                <attribute
+                    name="attrs"
+                >{'invisible': ['|', ('program_type', 'not in', ('promotion', 'promo_code', 'next_order_coupons', 'loyalty', 'buy_x_get_y')), ('rule_trigger', '=', 'portal_registration')]}</attribute>
+            </field>
+        </field>
+    </record>
+    <record id="loyalty_rule_view_kanban" model="ir.ui.view">
+        <field name="inherit_id" ref="loyalty.loyalty_rule_view_kanban" />
+        <field name="model">loyalty.rule</field>
+        <field name="arch" type="xml">
+            <field name="program_type" position="after">
+                <field name="rule_trigger" />
+            </field>
+            <xpath expr="//t[@t-if='record.code.raw_value']" position="before">
+                <t t-if="record.rule_trigger.raw_value === 'portal_registration'">
+                    <span>On portal registration grant </span>
+                    <field name="reward_point_amount" />
+                    <span> </span>
+                    <field name="reward_point_name" />
+                    <br />
+                </t>
+            </xpath>
+            <xpath
+                expr="//t[@t-if='record.minimum_qty.raw_value > 0']"
+                position="attributes"
+            >
+                <attribute
+                    name="t-if"
+                >record.rule_trigger.raw_value !== 'portal_registration' and record.minimum_qty.raw_value > 0</attribute>
+            </xpath>
+            <xpath
+                expr="//t[@t-if='record.minimum_amount.raw_value > 0']"
+                position="attributes"
+            >
+                <attribute
+                    name="t-if"
+                >record.rule_trigger.raw_value !== 'portal_registration' and record.minimum_amount.raw_value > 0</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
