@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="loyalty_portal_greeting_program" model="loyalty.program">
+        <field name="name">Portal Greeting Loyalty</field>
+        <field name="program_type">loyalty</field>
+        <field name="applies_on">both</field>
+        <field name="trigger">auto</field>
+        <field name="portal_visible">True</field>
+        <field name="portal_point_name">Loyalty point(s)</field>
+    </record>
+
+    <record id="loyalty_portal_greeting_rule" model="loyalty.rule">
+        <field name="program_id" ref="loyalty_portal_greeting_program" />
+        <field name="rule_trigger">portal_registration</field>
+        <field name="reward_point_amount">10</field>
+        <field name="reward_point_mode">order</field>
+        <field name="minimum_qty">0</field>
+    </record>
+
+    <record id="loyalty_portal_greeting_reward" model="loyalty.reward">
+        <field name="reward_type">discount</field>
+        <field name="discount">10</field>
+        <field name="discount_mode">percent</field>
+        <field name="discount_applicability">order</field>
+        <field name="program_id" ref="loyalty_portal_greeting_program" />
+    </record>
+</odoo>
