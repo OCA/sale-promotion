@@ -9,8 +9,7 @@ class SaleCouponRefreshMixin(models.AbstractModel):
     _name = "sale.coupon.refresh.mixin"
     _description = "Mixin class for sale coupon auto-refresh features"
 
-    auto_refresh_coupon_triggers_data = fields.Binary(
-        attachment=False,
+    auto_refresh_coupon_triggers_data = fields.Json(
         compute="_compute_auto_refresh_coupon_triggers_data",
         store=False,
     )
@@ -29,7 +28,7 @@ class SaleCouponRefreshMixin(models.AbstractModel):
         additional_triggers = (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_param(f"sale_loyalty_auto_refresh.{self._table}_triggers", "")
+            .get_str(f"sale_loyalty_auto_refresh.{self._table}_triggers")
             .replace(" ", "")
             .split(",")
         )
@@ -39,7 +38,7 @@ class SaleCouponRefreshMixin(models.AbstractModel):
     def _compute_auto_refresh_coupon_triggers_data(self):
         triggers = self._get_auto_refresh_coupons_triggers()
         for rec in self:
-            data = dict()
+            data = {}
             for dotted_field_name in triggers:
                 val = rec.mapped(dotted_field_name)
                 if isinstance(val, models.AbstractModel):

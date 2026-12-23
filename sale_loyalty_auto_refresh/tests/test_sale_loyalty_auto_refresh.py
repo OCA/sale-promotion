@@ -17,7 +17,7 @@ class TestWebsiteSaleCouponAutorefresh(common.TransactionCase):
                     Command.create(
                         {
                             "applied_on": "3_global",
-                            "compute_price": "formula",
+                            "compute_price": "discount",
                             "base": "list_price",
                         }
                     )
@@ -45,7 +45,7 @@ class TestWebsiteSaleCouponAutorefresh(common.TransactionCase):
         cls.loyalty_program.rule_ids.minimum_amount = 100
         cls.loyalty_program.company_id.auto_refresh_coupon = True
         # Let's configure an extra trigger
-        cls.env["ir.config_parameter"].set_param(
+        cls.env["ir.config_parameter"].set_str(
             "sale_loyalty_auto_refresh.sale_order_triggers", "note"
         )
 
@@ -88,10 +88,12 @@ class TestWebsiteSaleCouponAutorefresh(common.TransactionCase):
 
         # Update product line in order to trigger reward line creation
         # (minimum amount >= 100 => create a reward line)
-        with Form(sale.with_context(skip_auto_refresh_coupons=False)) as sale_form:
-            with sale_form.order_line.edit(0) as line_form:
-                line_form.product_uom_qty = 10
-                line_form.price_unit = 20
+        with (
+            Form(sale.with_context(skip_auto_refresh_coupons=False)) as sale_form,
+            sale_form.order_line.edit(0) as line_form,
+        ):
+            line_form.product_uom_qty = 10
+            line_form.price_unit = 20
         sale = sale_form.save()
         discount_line = sale.order_line.filtered("is_reward_line")
         self.assertEqual(1, len(discount_line))
@@ -99,11 +101,13 @@ class TestWebsiteSaleCouponAutorefresh(common.TransactionCase):
 
         # Create another product line that will trigger a reward line update
         # (total amount has changed => reward line price unit must change)
-        with Form(sale.with_context(skip_auto_refresh_coupons=False)) as sale_form:
-            with sale_form.order_line.new() as line_form:
-                line_form.product_id = self.product
-                line_form.product_uom_qty = 1
-                line_form.price_unit = 40
+        with (
+            Form(sale.with_context(skip_auto_refresh_coupons=False)) as sale_form,
+            sale_form.order_line.new() as line_form,
+        ):
+            line_form.product_id = self.product
+            line_form.product_uom_qty = 1
+            line_form.price_unit = 40
         sale = sale_form.save()
         discount_line = sale.order_line.filtered("is_reward_line")
         self.assertEqual(1, len(discount_line))
